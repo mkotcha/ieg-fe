@@ -19,7 +19,7 @@ const Login = () => {
 
   useEffect(() => {
     if (isAuthenticated) {
-      navigate("/Clienti");
+      navigate("/");
     }
   }, [isAuthenticated, navigate]);
 
