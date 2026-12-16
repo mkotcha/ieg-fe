@@ -94,6 +94,42 @@ const Letture = () => {
       valueFormatter: formatNumeroIt,
     },
     {
+      field: "ercF1",
+      headerName: "ErcF1",
+      type: "numericColumn",
+      valueFormatter: formatNumeroIt,
+    },
+    {
+      field: "ercF2",
+      headerName: "ErcF2",
+      type: "numericColumn",
+      valueFormatter: formatNumeroIt,
+    },
+    {
+      field: "ercF3",
+      headerName: "ErcF3",
+      type: "numericColumn",
+      valueFormatter: formatNumeroIt,
+    },
+    {
+      field: "eriF1",
+      headerName: "EriF1",
+      type: "numericColumn",
+      valueFormatter: formatNumeroIt,
+    },
+    {
+      field: "eriF2",
+      headerName: "EriF2",
+      type: "numericColumn",
+      valueFormatter: formatNumeroIt,
+    },
+    {
+      field: "eriF3",
+      headerName: "EriF3",
+      type: "numericColumn",
+      valueFormatter: formatNumeroIt,
+    },
+    {
       field: "potF1",
       headerName: "PotF1",
       type: "numericColumn",
