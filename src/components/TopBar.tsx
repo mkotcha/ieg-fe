@@ -77,6 +77,9 @@ const TopBar = () => {
                         <NavLink to={"/oneri"} className="nav-link">
                           Oneri
                         </NavLink>
+                        <NavLink to={"/pun"} className="nav-link">
+                          PUN
+                        </NavLink>
                         <NavLink to={"/offerte"} className="nav-link">
                           Offerte
                         </NavLink>

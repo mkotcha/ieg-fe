@@ -82,6 +82,23 @@ export interface Lettura {
   note?: string;
 }
 
+/** GET /pun: PUN generale del mese, €/kWh per fascia. */
+export interface Pun {
+  id: number;
+  mese: number;
+  anno: number;
+  f1: number;
+  f2: number;
+  f3: number;
+}
+
+/** GET /pun/pod: PUN specifico di un POD nel mese (prevale su quello generale). */
+export interface PunPod extends Pun {
+  pod: string;
+  clienteId: number;
+  ragioneSociale: string;
+}
+
 export interface Oneri {
   id: number;
   tipo: Bta;

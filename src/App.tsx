@@ -32,6 +32,7 @@ import DeleteOffertaModal from "./components/modals/DeleteOffertaModal";
 import AddAltraPartitaModal from "./components/modals/AddAltraPartitaModal";
 import DeleteAltraPartitaModal from "./components/modals/DeleteAltraPartitaModal";
 import Utenti from "./components/Utenti";
+import Pun from "./components/Pun";
 import AddUtenteModal from "./components/modals/AddUtenteModal";
 import DeleteUtenteModal from "./components/modals/DeleteUtenteModal";
 
@@ -53,6 +54,7 @@ function App() {
         <Route path="/letture/" element={<Letture />} />
         <Route path="/letture/:pod" element={<Letture />} />
         <Route path="/oneri" element={<Oneri />} />
+        <Route path="/pun" element={<Pun />} />
         <Route path="/offerte" element={<Offerte />} />
         <Route path="/altre-partite" element={<AltrePartite />} />
         <Route path="/fatture" element={<Fatture />} />
