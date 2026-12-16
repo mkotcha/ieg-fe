@@ -99,6 +99,19 @@ export interface PunPod extends Pun {
   ragioneSociale: string;
 }
 
+/** POST /pun/pod/aggiorna: esito dell'aggiornamento dei PUN specifici del mese dalla fattura del fornitore. */
+export interface EsitoPunPod {
+  mese: number;
+  anno: number;
+  inseriti: number;
+  aggiornati: number;
+  invariati: number;
+  ugualiAlGenerale: number;
+  rimossi: number;
+  podNonInAnagrafica: string[];
+  podIncompleti: string[];
+}
+
 export interface Oneri {
   id: number;
   tipo: Bta;
