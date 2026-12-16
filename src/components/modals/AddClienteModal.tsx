@@ -11,6 +11,8 @@ const AddClienteModal = () => {
   const modClienteId = useAppSelector(state => state.modal.modClienteId);
   const token = useAppSelector(state => state.auth.token);
   const dispatch = useAppDispatch();
+  // fuori dal record del form: è un booleano
+  const [active, setActive] = useState(true);
   const [cliente, setCliente] = useState<Record<string, string | number>>({
     id: "",
     ragioneSociale: "",
@@ -35,7 +37,7 @@ const AddClienteModal = () => {
     const urlApi = `${import.meta.env.VITE_REACT_APP_API_URL}/clienti`;
     if (modClienteId) {
       const url = urlApi + "/" + modClienteId;
-      const response = await axios.put(url, cliente, {
+      const response = await axios.put(url, { ...cliente, active }, {
         headers: { Authorization: `Bearer ${token}` },
       });
       console.log(response);
@@ -44,7 +46,7 @@ const AddClienteModal = () => {
       }
     } else {
       const url = urlApi;
-      const response = await axios.post(url, cliente, {
+      const response = await axios.post(url, { ...cliente, active }, {
         headers: { Authorization: `Bearer ${token}` },
       });
       console.log(response);
@@ -55,6 +57,7 @@ const AddClienteModal = () => {
   };
 
   const resetCliente = () => {
+    setActive(true);
     setCliente({
       id: "",
       ragioneSociale: "",
@@ -77,6 +80,7 @@ const AddClienteModal = () => {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = response.data;
+        setActive(data.active !== false);
         setCliente({
           id: data.id || "",
           ragioneSociale: data.ragioneSociale || "",
@@ -149,6 +153,14 @@ const AddClienteModal = () => {
               <Form.Label>email</Form.Label>
               <Form.Control type="text" value={cliente.email} onChange={handleChange} />
             </Form.Group>
+            <Form.Check
+              type="switch"
+              id="active"
+              className="mb-3"
+              label="Attivo (solo i clienti attivi vengono fatturati)"
+              checked={active}
+              onChange={e => setActive(e.target.checked)}
+            />
             <Button variant="primary" type="submit">
               {modClienteId ? "Aggiorna" : "Aggiungi"}
             </Button>

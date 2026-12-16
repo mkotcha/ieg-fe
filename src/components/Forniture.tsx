@@ -39,6 +39,13 @@ const Forniture = () => {
         <Link to={`/cliente/${p.data?.cliente?.id}`} className="text-decoration-none text-reset">{p.value}</Link>
       ),
     },
+    {
+      field: "active",
+      headerName: "Attivo",
+      filter: true,
+      valueFormatter: p => (p.value ? "Sì" : "No"),
+      filterValueGetter: p => (p.data?.active ? "Sì" : "No"),
+    },
     { field: "indirizzo", headerName: "Indirizzo", filter: true },
     { field: "comune", headerName: "Comune", filter: true },
     { field: "provincia", headerName: "Provincia", filter: true },
@@ -117,6 +124,7 @@ const Forniture = () => {
               columnDefs={colDefs}
               autoSizeStrategy={autoSizeStrategy}
               enableCellTextSelection={true}
+              rowClassRules={{ "opacity-50": p => p.data?.active === false }}
             />
           </div>
         </div>

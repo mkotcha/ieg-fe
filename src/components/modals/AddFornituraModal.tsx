@@ -14,6 +14,8 @@ const AddFornituraModal = () => {
   const token = useAppSelector(state => state.auth.token);
   const dispatch = useAppDispatch();
   const [listaClienti, setListaClienti] = useState<Cliente[]>([]);
+  // fuori dal record del form: è un booleano
+  const [active, setActive] = useState(true);
   const [fornitura, setFornitura] = useState<Record<string, string | number>>({
     id: "",
     bta: "TD",
@@ -46,7 +48,7 @@ const AddFornituraModal = () => {
     const urlApi = `${import.meta.env.VITE_REACT_APP_API_URL}/forniture`;
     if (modFornituraId) {
       const url = urlApi + "/" + modFornituraId;
-      const response = await axios.put(url, fornitura, {
+      const response = await axios.put(url, { ...fornitura, active }, {
         headers: { Authorization: `Bearer ${token}` },
       });
       console.log(response);
@@ -55,7 +57,7 @@ const AddFornituraModal = () => {
       }
     } else {
       const url = urlApi;
-      const response = await axios.post(url, fornitura, {
+      const response = await axios.post(url, { ...fornitura, active }, {
         headers: { Authorization: `Bearer ${token}` },
       });
       console.log(response);
@@ -66,6 +68,7 @@ const AddFornituraModal = () => {
   };
 
   const resetFornitura = () => {
+    setActive(true);
     setFornitura({
       id: "",
       bta: "TD",
@@ -110,6 +113,7 @@ const AddFornituraModal = () => {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = response.data;
+        setActive(data.active !== false);
         setFornitura({
           id: data.id || "",
           bta: data.bta || "TD",
@@ -305,6 +309,14 @@ const AddFornituraModal = () => {
             </Form.Group>
           </Row>
 
+          <Form.Check
+            type="switch"
+            id="active"
+            className="mb-3"
+            label="Attiva (le forniture non attive restano fuori dalla bolletta)"
+            checked={active}
+            onChange={e => setActive(e.target.checked)}
+          />
           <Button variant="primary" type="submit">
             {modFornituraId ? "Aggiorna" : "Aggiungi"}
           </Button>

@@ -44,6 +44,8 @@ export interface Fornitura {
   offerta?: Offerta | null;
   /** € al mese sulla riga "Rettifica oneri di programmazione", negativo = restituzione; null = nessuna */
   rettificaProgrammazione?: number | null;
+  /** isActive lato backend, serializzato da Jackson come "active" */
+  active?: boolean;
 }
 
 export interface Lettura {
