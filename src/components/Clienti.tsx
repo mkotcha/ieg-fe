@@ -27,6 +27,13 @@ const Clienti = () => {
       cellRenderer: ClienteTipo,
       filter: true,
     },
+    {
+      field: "active",
+      headerName: "Attivo",
+      filter: true,
+      valueFormatter: p => (p.value ? "Sì" : "No"),
+      filterValueGetter: p => (p.data?.active ? "Sì" : "No"),
+    },
     { field: "pIva", flex: 2, filter: true },
     { field: "cf", flex: 2, filter: true },
     { field: "indirizzo", flex: 3 },
@@ -79,6 +86,7 @@ const Clienti = () => {
               columnDefs={colDefs}
               autoSizeStrategy={autoSizeStrategy}
               enableCellTextSelection={true}
+              rowClassRules={{ "opacity-50": p => p.data?.active === false }}
             />
           </div>
         </div>

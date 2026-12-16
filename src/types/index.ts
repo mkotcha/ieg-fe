@@ -44,6 +44,8 @@ export interface Fornitura {
   offerta?: Offerta | null;
   /** € al mese sulla riga "Rettifica oneri di programmazione", negativo = restituzione; null = nessuna */
   rettificaProgrammazione?: number | null;
+  /** isActive lato backend, serializzato da Jackson come "active" */
+  active?: boolean;
 }
 
 export interface Lettura {
@@ -66,10 +68,48 @@ export interface Lettura {
   erF1: number;
   erF2: number;
   erF3: number;
+  /** reattiva immessa capacitiva (penale reattiva immessa in F3 per i BTA6) */
+  ercF1?: number | null;
+  ercF2?: number | null;
+  ercF3?: number | null;
+  /** reattiva immessa induttiva: salvata dai flussi, sommata a Erc in F3 per la reattiva immessa */
+  eriF1?: number | null;
+  eriF2?: number | null;
+  eriF3?: number | null;
   potF1: number;
   potF2: number;
   potF3: number;
   note?: string;
+}
+
+/** GET /pun: PUN generale del mese, €/kWh per fascia. */
+export interface Pun {
+  id: number;
+  mese: number;
+  anno: number;
+  f1: number;
+  f2: number;
+  f3: number;
+}
+
+/** GET /pun/pod: PUN specifico di un POD nel mese (prevale su quello generale). */
+export interface PunPod extends Pun {
+  pod: string;
+  clienteId: number;
+  ragioneSociale: string;
+}
+
+/** POST /pun/pod/aggiorna: esito dell'aggiornamento dei PUN specifici del mese dalla fattura del fornitore. */
+export interface EsitoPunPod {
+  mese: number;
+  anno: number;
+  inseriti: number;
+  aggiornati: number;
+  invariati: number;
+  ugualiAlGenerale: number;
+  rimossi: number;
+  podNonInAnagrafica: string[];
+  podIncompleti: string[];
 }
 
 export interface Oneri {
