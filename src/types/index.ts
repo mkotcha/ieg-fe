@@ -253,6 +253,8 @@ export interface Offerta {
   dataFine: string | null;
 }
 
+export type SezioneAltraPartita = "ALTRE_PARTITE" | "MATERIA";
+
 /** Importo da addebitare (o accreditare se negativo) su una fornitura nella fattura di un mese. */
 export interface AltraPartita {
   id: number;
@@ -261,6 +263,8 @@ export interface AltraPartita {
   importo: number;
   /** se true resta fuori dall'imponibile e si somma solo al totale da pagare */
   esenteIva: boolean;
+  /** sezione del dettaglio: ALTRE_PARTITE, o MATERIA = nella spesa per la materia energia (sempre soggetta a IVA) */
+  sezione: SezioneAltraPartita;
   /** false = esclusa dalle fatture ma conservata */
   attiva: boolean;
   mese: number;
