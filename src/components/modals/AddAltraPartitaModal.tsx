@@ -3,7 +3,7 @@ import { hideAddAltraPartitaModalAction } from "../../redux/actions";
 import { useState, useEffect, type ChangeEvent, type FormEvent } from "react";
 import axios from "axios";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import type { AltraPartita, Fornitura, PagedResponse } from "../../types";
+import type { AltraPartita, Fornitura, PagedResponse, SezioneAltraPartita } from "../../types";
 import { erroreApi } from "../../utils/erroreApi";
 
 interface FormAltraPartita {
@@ -11,6 +11,7 @@ interface FormAltraPartita {
   voce: string;
   importo: string;
   esenteIva: boolean;
+  sezione: SezioneAltraPartita;
   mese: string;
   anno: string;
 }
@@ -20,6 +21,7 @@ const nuovaPartita = (): FormAltraPartita => ({
   voce: "",
   importo: "",
   esenteIva: true,
+  sezione: "ALTRE_PARTITE",
   mese: String(new Date().getMonth() + 1),
   anno: String(new Date().getFullYear()),
 });
@@ -60,7 +62,9 @@ const AddAltraPartitaModal = () => {
       pod: partita.pod.trim(),
       voce: partita.voce,
       importo: parseFloat(partita.importo),
-      esenteIva: partita.esenteIva,
+      // nella materia energia la partita è sempre imponibile
+      esenteIva: partita.sezione === "MATERIA" ? false : partita.esenteIva,
+      sezione: partita.sezione,
       mese: parseInt(partita.mese, 10),
       anno: parseInt(partita.anno, 10),
     };
@@ -105,6 +109,7 @@ const AddAltraPartitaModal = () => {
         voce: p.voce ?? "",
         importo: p.importo == null ? "" : String(p.importo),
         esenteIva: p.esenteIva,
+        sezione: p.sezione ?? "ALTRE_PARTITE",
         mese: String(p.mese),
         anno: String(p.anno),
       });
@@ -183,10 +188,31 @@ const AddAltraPartitaModal = () => {
               </Form.Group>
             </Col>
           </Row>
+          <Form.Group controlId="sezione" className="mb-3">
+            <Form.Label>Sezione della fattura</Form.Label>
+            <Form.Select
+              onChange={e =>
+                setPartita(prevState => ({
+                  ...prevState,
+                  sezione: e.target.value as SezioneAltraPartita,
+                  esenteIva: e.target.value === "MATERIA" ? false : prevState.esenteIva,
+                }))
+              }
+              value={partita.sezione}>
+              <option value="ALTRE_PARTITE">Altre partite</option>
+              <option value="MATERIA">Spesa per la materia energia</option>
+            </Form.Select>
+            <Form.Text muted>
+              {partita.sezione === "MATERIA"
+                ? "Es. restituzione o recupero di commercializzazione dei mesi precedenti: sempre soggetta a IVA."
+                : "Es. corrispettivo morosità, pratiche."}
+            </Form.Text>
+          </Form.Group>
           <Form.Group className="mb-3">
             <Form.Check
               type="switch"
               id="esenteIva"
+              disabled={partita.sezione === "MATERIA"}
               label="Esente IVA"
               checked={partita.esenteIva}
               onChange={e => setPartita(prevState => ({ ...prevState, esenteIva: e.target.checked }))}

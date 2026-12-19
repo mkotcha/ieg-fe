@@ -42,6 +42,13 @@ const AltrePartite = () => {
         p.value == null ? "" : p.value.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
     },
     {
+      field: "sezione",
+      headerName: "Sezione",
+      headerTooltip: "sezione della fattura in cui va la riga",
+      valueFormatter: p => (p.value === "MATERIA" ? "materia energia" : "altre partite"),
+      filter: true,
+    },
+    {
       field: "esenteIva",
       headerName: "IVA",
       // esente: fuori dall'imponibile, solo nel totale da pagare; soggetta: paga l'iva della fornitura
